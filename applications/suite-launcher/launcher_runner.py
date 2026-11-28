@@ -1,5 +1,7 @@
 from pathlib import Path
 import subprocess
+import time
+
 
 def execute_entrypoint(module):
     """
@@ -18,6 +20,7 @@ def execute_entrypoint(module):
     print("Status: EXECUTABLE")
 
     run_entrypoint(module)
+
 
 def run_entrypoint(module):
     """
@@ -38,6 +41,7 @@ def run_entrypoint(module):
 
     launch_real_process(selected)
 
+
 def launch_real_process(selected):
 
     if not selected:
@@ -52,11 +56,13 @@ def launch_real_process(selected):
         print("Process: FAILED")
         return False
 
+    start_time = time.time()
+
     result = subprocess.run(
-        ["python", selected["path"]],
-        capture_output=True,
-        text=True
+        ["python", selected["path"]], capture_output=True, text=True
     )
+
+    execution_time = time.time() - start_time
 
     print("Process: EXECUTED")
 
@@ -67,7 +73,23 @@ def launch_real_process(selected):
         print("[STDERR]")
         print(result.stderr)
 
+    stdout_length = len(result.stdout)
+    stderr_length = len(result.stderr)
+
+    print("\n[EXECUTION RESULT]")
+
+    if result.returncode == 0:
+        print("Status: SUCCESS")
+    else:
+        print("Status: FAILED")
+
+    print(f"Exit Code: {result.returncode}")
+    print(f"Execution Time: {execution_time:.3f}s")
+    print(f"STDOUT Length: {stdout_length}")
+    print(f"STDERR Length: {stderr_length}")
+
     return True
+
 
 def detect_entrypoints(module):
     """
@@ -75,6 +97,7 @@ def detect_entrypoints(module):
     """
 
     return module.get("entrypoints", {})
+
 
 def resolve_module_directory(module):
     """
@@ -98,10 +121,8 @@ def validate_module(module):
 
     module_dir = resolve_module_directory(module)
 
-    return {
-        "exists": module_dir.exists(),
-        "directory": str(module_dir)
-    }
+    return {"exists": module_dir.exists(), "directory": str(module_dir)}
+
 
 def validate_entrypoints(module):
     """
@@ -115,15 +136,15 @@ def validate_entrypoints(module):
     results = {}
 
     for name, entrypoint in entrypoints.items():
-
         entrypoint_path = module_dir / entrypoint
 
         results[name] = {
             "path": str(entrypoint_path),
-            "exists": entrypoint_path.exists()
+            "exists": entrypoint_path.exists(),
         }
 
     return results
+
 
 def select_runnable_entrypoint(module):
     """
@@ -133,16 +154,11 @@ def select_runnable_entrypoint(module):
     entrypoints = validate_entrypoints(module)
 
     for name, info in entrypoints.items():
-
         if info["exists"]:
-
-            return {
-                "name": name,
-                "path": info["path"],
-                "exists": True
-            }
+            return {"name": name, "path": info["path"], "exists": True}
 
     return None
+
 
 def launch_module(module):
 
@@ -168,12 +184,12 @@ def launch_module(module):
     print("\nEntrypoints:")
 
     for name, info in entrypoints.items():
-
         status = "FOUND" if info["exists"] else "MISSING"
 
         print(f" - {name}: {status}")
 
     execute_entrypoint(module)
+
 
 def show_module_info(module):
     """
@@ -191,5 +207,3 @@ def show_module_info(module):
 
     for method in module.get("launch_methods", []):
         print(f" - {method}")
-
-
