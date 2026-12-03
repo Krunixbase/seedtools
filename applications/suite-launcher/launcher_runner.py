@@ -58,9 +58,15 @@ def launch_real_process(selected):
 
     start_time = time.time()
 
-    result = subprocess.run(
-        ["python", selected["path"]], capture_output=True, text=True
-    )
+    try:
+        result = subprocess.run(
+            ["python", selected["path"]], capture_output=True, text=True
+        )
+    except Exception as error:
+        print("\n[EXECUTION RESULT]")
+        print("Status: FAILED")
+        print(f"Error: {error}")
+        return False
 
     execution_time = time.time() - start_time
 
