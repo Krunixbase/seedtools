@@ -63,9 +63,47 @@ Suite Launcher
 
 # Core Components
 
+### 0. Launcher Runtime Layer
+
+The Launcher Runtime Layer is responsible for module discovery,
+entrypoint validation, process execution, execution reporting,
+and reliability checks.
+
+Current architecture:
+
+Registry Builder
+        ↓
+Application Registry
+        ↓
+Module Discovery
+        ↓
+Entrypoint Validation
+        ↓
+Entrypoint Selection
+        ↓
+Real Execution Layer
+        ↓
+Execution Results Layer
+        ↓
+Execution Reliability Layer
+
+Responsibilities:
+- registry generation
+- module discovery
+- entrypoint validation
+- process execution
+- execution reporting
+- reliability verification
+
 ## 1. Application Registry
 
 The Application Registry maintains information about all SeedTools applications.
+
+Registry data is generated automatically by Registry Builder
+and stored in registry.json.
+
+The Launcher uses registry data as the primary source
+for application discovery and runtime metadata.
 
 Responsibilities:
 
@@ -150,7 +188,38 @@ All documentation should remain accessible without network access.
 
 ---
 
-## 5. Settings Layer
+### 5. Execution Engine
+
+Execution Engine provides runtime execution capabilities
+for SeedTools modules.
+
+Current features:
+- Entrypoint Detection
+- Entrypoint Validation
+- Entrypoint Selection
+- Real Process Execution
+- STDOUT Capture
+- STDERR Capture
+- Exit Code Reporting
+- Execution Timing
+- Execution Metrics
+- Reliability Validation
+
+Execution Metrics:
+- Status
+- Exit Code
+- Execution Time
+- STDOUT Length
+- STDERR Length
+
+Reliability Features:
+- validated entrypoints only
+- controlled process execution
+- exception-aware execution flow
+
+---
+
+## 6. Settings Layer
 
 Centralized Suite settings:
 
@@ -175,19 +244,6 @@ Suite Launcher follows SeedTools security requirements:
 - reproducible build compatibility
 
 Launcher does not transmit or store private wallet information.
-
----
-
-# Future Expansion
-
-Planned features:
-
-- Cross-App Session Sync
-- Wallet Preset Auto-Detection
-- Guided Recovery PRO
-- Launcher Notifications
-- Suite-Wide Export Module
-- Cross-App Automation Engine
 
 ---
 

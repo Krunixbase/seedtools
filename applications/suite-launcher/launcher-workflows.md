@@ -27,6 +27,38 @@ Workflows must not require cloud services, telemetry, or external APIs.
 
 ---
 
+## Launcher Runtime Workflows
+
+### Module Execution Workflow
+
+Purpose:
+
+Execute SeedTools modules through the Launcher Runtime Layer.
+
+Process:
+
+Module Selected
+    ↓
+Application Registry
+    ↓
+Entrypoint Validation
+    ↓
+Entrypoint Selection
+    ↓
+Real Execution Layer
+    ↓
+Execution Results Layer
+    ↓
+Execution Reliability Layer
+
+Expected Output:
+- process execution
+- execution report
+- execution metrics
+- reliability status
+
+---
+
 # Recovery Workflows
 
 ## Recovery Mode
@@ -37,7 +69,6 @@ Recover access to a Bitcoin wallet using deterministic recovery procedures.
 
 Modules:
 
-```text
 Mnemonic Tools
     ↓
 Recovery Tool
@@ -45,7 +76,6 @@ Recovery Tool
 Path Explorer
     ↓
 Address Scanner
-```
 
 Process:
 
@@ -72,7 +102,6 @@ Advanced recovery workflow for difficult recovery cases.
 
 Modules:
 
-```text
 Mnemonic Tools
     ↓
 Entropy Inspector
@@ -84,7 +113,6 @@ Path Explorer
 Address Scanner
     ↓
 Forensics Tool
-```
 
 Use Cases:
 
@@ -101,6 +129,30 @@ Expected Output:
 
 ---
 
+### Reliability Validation Workflow
+
+Purpose:
+
+Validate launcher behavior under normal and failure conditions.
+
+Tests:
+
+Missing File Test
+    ↓
+Invalid Entrypoint Test
+    ↓
+Non-Zero Exit Code Test
+    ↓
+STDERR Reporting Test
+
+Expected Output:
+- validated entrypoints
+- controlled failure handling
+- exception-aware execution
+- verified reporting layer
+
+---
+
 # Forensics Workflows
 
 ## Forensics Mode
@@ -111,13 +163,11 @@ Investigate wallet structures and recovery-related incidents.
 
 Modules:
 
-```text
 Entropy Inspector
     ↓
 Forensics Tool
     ↓
 Address Scanner
-```
 
 Process:
 
@@ -142,13 +192,11 @@ Identify wallet configuration and standards.
 
 Modules:
 
-```text
 Path Explorer
     ↓
 Forensics Tool
     ↓
 Address Scanner
-```
 
 Expected Output:
 
@@ -168,11 +216,9 @@ Verify ownership and derivation consistency.
 
 Modules:
 
-```text
 Path Explorer
     ↓
 Address Scanner
-```
 
 Process:
 
@@ -195,13 +241,11 @@ Verify recovery processes without modifying user data.
 
 Modules:
 
-```text
 Recovery Tool
     ↓
 Path Explorer
     ↓
 Address Scanner
-```
 
 Expected Output:
 
@@ -220,11 +264,9 @@ Evaluate randomness quality and entropy characteristics.
 
 Modules:
 
-```text
 Entropy Inspector
     ↓
 Mnemonic Tools
-```
 
 Process:
 
@@ -251,14 +293,12 @@ Provide centralized access to all Suite documentation.
 
 Sources:
 
-```text
-Applications
-Architecture
-Security
-Product
-Financing
-Roadmaps
-```
+- Applications
+- Architecture
+- Security
+- Product
+- Financing
+- Roadmaps
 
 Expected Output:
 
@@ -278,7 +318,6 @@ Support NGOs handling recovery operations.
 
 Modules:
 
-```text
 Mnemonic Tools
     ↓
 Recovery Tool
@@ -286,7 +325,6 @@ Recovery Tool
 Path Explorer
     ↓
 Address Scanner
-```
 
 Requirements:
 
@@ -312,13 +350,11 @@ Protect sensitive recovery operations.
 
 Modules:
 
-```text
 Mnemonic Tools
     ↓
 Recovery Tool
     ↓
 Path Explorer
-```
 
 Requirements:
 
@@ -353,15 +389,14 @@ Planned future workflows:
 
 Current Workflow Categories:
 
-```text
-Recovery
-Forensics
-Verification
-Entropy
-Documentation
-NGO Support
-High-Risk Operations
-```
+- Recovery
+- Forensics
+- Verification
+- Entropy
+- Documentation
+- NGO Support
+- High-Risk Operations
+- Launcher Runtime
 
 Future workflows should remain compatible with the SeedTools principles:
 

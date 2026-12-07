@@ -31,6 +31,12 @@ The launcher scans the following directory:
 applications/
 ```
 
+Discovery is performed by Registry Builder.
+
+Discovery results are written to:
+
+registry.json
+
 Expected structure:
 
 ```text
@@ -53,8 +59,7 @@ Every subdirectory is treated as a candidate module.
 
 # Discovery Process
 
-```text
-Launcher Start
+Registry Builder
         ↓
 Scan applications/
         ↓
@@ -64,12 +69,13 @@ Validate module structure
         ↓
 Load metadata
         ↓
-Create registry entries
+Build registry.json
         ↓
-Build Launcher Registry
+Launcher Start
+        ↓
+Load registry.json
         ↓
 Display Modules
-```
 
 ---
 
@@ -101,16 +107,10 @@ Each discovered directory is validated.
 
 Required files:
 
-```text
-README.md
-roadmap.md
-```
+- module.json
 
-Future requirement:
-
-```text
-module.json
-```
+Metadata is loaded directly from module.json
+during registry generation.
 
 Validation determines whether the module can be registered.
 
@@ -140,6 +140,14 @@ launch methods
 workflows
 ```
 
+Currently implemented:
+
+- module.json
+- entrypoints
+- launch methods
+- workflows
+- module metadata
+
 ---
 
 ## Step 4 — Registry Entry Creation
@@ -168,6 +176,12 @@ registry.json
 
 or an equivalent in-memory registry.
 
+Current implementation:
+
+registry-builder.py
+        ↓
+registry.json
+
 ---
 
 # Validation Rules
@@ -176,16 +190,12 @@ or an equivalent in-memory registry.
 
 Current MVP:
 
-```text
-README.md
-roadmap.md
-```
+- module.json
 
-Future:
+Optional:
 
-```text
-module.json
-```
+- README.md
+- roadmap.md
 
 ---
 
@@ -338,6 +348,16 @@ Action:
 Fallback: Experimental
 ```
 
+## Missing Entrypoint
+
+Example:
+missing.py
+
+Action:
+Mark entrypoint as MISSING.
+Prevent execution.
+Report NO VALID ENTRYPOINT.
+
 ---
 
 # Discovery Output
@@ -355,8 +375,8 @@ Warnings
 Example:
 
 ```text
-Modules Found: 9
-Valid Modules: 9
+Modules Found: 10
+Valid Modules: 10
 Errors: 0
 Warnings: 0
 ```
@@ -372,6 +392,8 @@ Directory Scanning
 File Validation
 Metadata Loading
 Registry Building
+Entrypoint Discovery
+Registry Loading
 ```
 
 The MVP discovery system does not support:
