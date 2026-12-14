@@ -114,3 +114,29 @@ def get_validation_summary(words):
         "valid_wordlist": validation["valid_wordlist"],
         "checksum_valid": validation["checksum_valid"],
     }
+
+
+def get_mnemonic_info(words):
+    """
+    Return detailed information about a BIP39 mnemonic.
+    """
+
+    validation = validate_mnemonic(words)
+
+    return {
+        "word_count": validation["word_count"],
+        "valid_word_count": validation["valid_word_count"],
+        "valid_wordlist": validation["valid_wordlist"],
+        "invalid_words": validation["invalid_words"],
+        "checksum_valid": validation["checksum_valid"],
+        "checksum_supported": validation["checksum_supported"],
+        "checksum_reason": validation["checksum_reason"],
+    }
+
+
+def get_invalid_words(words):
+    """
+    Return invalid mnemonic words.
+    """
+
+    return [word for word in words if not validate_word(word)]
