@@ -31,12 +31,15 @@ def validate_mnemonic(words):
 
     checksum_validation = validate_checksum(words)
 
+    "checksum_reason": checksum_validation["reason"]
+
     return {
         "word_count": len(words),
         "valid_word_count": validate_word_count(words),
         "valid_wordlist": wordlist_validation["valid"],
         "invalid_words": wordlist_validation["invalid_words"],
         "checksum_valid": checksum_validation["checksum_valid"],
+        "checksum_reason": checksum_validation["reason"]
     }
 
 
@@ -65,5 +68,8 @@ def validate_checksum(words):
     """
     Placeholder for checksum validation.
     """
-
-    return {"checksum_valid": False, "implemented": False}
+    return {
+        "checksum_valid": False,
+        "implemented": False,
+        "reason": "Checksum validation not implemented yet",
+    }
