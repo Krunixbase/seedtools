@@ -91,3 +91,26 @@ def validate_word(word):
     """
 
     return word in VALID_BIP39_WORDS
+
+
+def get_word_info(word):
+    """
+    Return information about a BIP39 word.
+    """
+
+    return {"word": word, "exists": validate_word(word)}
+
+
+def get_validation_summary(words):
+    """
+    Return validation summary.
+    """
+
+    validation = validate_mnemonic(words)
+
+    return {
+        "word_count": validation["word_count"],
+        "valid_word_count": validation["valid_word_count"],
+        "valid_wordlist": validation["valid_wordlist"],
+        "checksum_valid": validation["checksum_valid"],
+    }
