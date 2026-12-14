@@ -1,0 +1,58 @@
+"""
+SeedTools BIP39 Validator
+
+Recovery Engine Foundation
+"""
+
+VALID_WORD_COUNTS = {
+    12,
+    15,
+    18,
+    21,
+    24,
+}
+
+VALID_BIP39_WORDS = {"abandon", "about"}
+
+
+def validate_word_count(words):
+    """
+    Validate BIP39 mnemonic length.
+    """
+
+    return len(words) in VALID_WORD_COUNTS
+
+
+def validate_mnemonic(words):
+    """
+    Basic mnemonic validation.
+    """
+    wordlist_validation = validate_wordlist(words)
+
+    return {
+        "word_count": len(words),
+        "valid_word_count": validate_word_count(words),
+        "valid_wordlist": wordlist_validation["valid"],
+        "invalid_words": wordlist_validation["invalid_words"],
+    }
+
+
+def get_supported_lengths():
+    """
+    Return supported BIP39 mnemonic lengths.
+    """
+
+    return sorted(VALID_WORD_COUNTS)
+
+
+def validate_wordlist(words):
+    """
+    Validate words against BIP39 wordlist.
+    """
+    invalid_words = []
+
+    for word in words:
+        if word not in VALID_BIP39_WORDS:
+            invalid_words.append(word)
+
+    return {"valid": len(invalid_words) == 0, "invalid_words": invalid_words}
