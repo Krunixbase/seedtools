@@ -52,6 +52,14 @@ def get_supported_lengths():
     return sorted(VALID_WORD_COUNTS)
 
 
+def get_supported_words():
+    """
+    Return supported BIP39 wordlist.
+    """
+
+    return sorted(VALID_BIP39_WORDS)
+
+
 def validate_wordlist(words):
     """
     Validate words against BIP39 wordlist.
@@ -59,7 +67,7 @@ def validate_wordlist(words):
     invalid_words = []
 
     for word in words:
-        if word not in VALID_BIP39_WORDS:
+        if not validate_word(word):
             invalid_words.append(word)
 
     return {"valid": len(invalid_words) == 0, "invalid_words": invalid_words}
@@ -75,3 +83,11 @@ def validate_checksum(words):
         "checksum_supported": len(words) in VALID_WORD_COUNTS,
         "reason": "Checksum validation not implemented yet",
     }
+
+
+def validate_word(word):
+    """
+    Validate a single BIP39 word.
+    """
+
+    return word in VALID_BIP39_WORDS
