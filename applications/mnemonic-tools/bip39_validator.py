@@ -38,3 +38,4 @@ def get_supported_lengths():
     """
 
     return sorted(VALID_WORD_COUNTS)
+
