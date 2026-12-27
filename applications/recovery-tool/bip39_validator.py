@@ -1,3 +1,5 @@
+from bip39_wordlist import load_bip39_wordlist
+
 """
 SeedTools BIP39 Validator
 
@@ -12,7 +14,7 @@ VALID_WORD_COUNTS = {
     24,
 }
 
-VALID_BIP39_WORDS = {"abandon", "about"}
+VALID_BIP39_WORDS = set(load_bip39_wordlist())
 
 
 def validate_word_count(words):

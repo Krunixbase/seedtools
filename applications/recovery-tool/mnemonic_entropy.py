@@ -1,7 +1,6 @@
-from pathlib import Path
 from bip39_validator import validate_mnemonic
+from bip39_wordlist import load_bip39_wordlist
 
-WORDLIST_FILE = Path(__file__).resolve().parent / "wordlists" / "english.txt"
 
 """
 SeedTools Mnemonic to Entropy
@@ -25,19 +24,6 @@ def analyze_mnemonic(words):
         "checksum_supported": validation["checksum_supported"],
         "checksum_valid": validation["checksum_valid"],
     }
-
-
-def load_bip39_wordlist():
-    """
-    Load the English BIP39 wordlist.
-    """
-    with WORDLIST_FILE.open("r", encoding="utf-8") as file:
-        words = [line.strip() for line in file]
-
-    if len(words) != 2048 or len(set(words)) != 2048:
-        raise ValueError("Invalid BIP39 wordlist.")
-
-    return words
 
 
 def get_word_index(word):
