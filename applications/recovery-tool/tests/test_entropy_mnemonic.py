@@ -8,7 +8,7 @@ Day 21 - Recovery Validation
 import unittest
 
 from entropy_mnemonic import entropy_to_mnemonic
-from mnemonic_entropy import extract_entropy
+from mnemonic_entropy import extract_entropy, analyze_mnemonic
 
 
 class TestEntropyMnemonic(unittest.TestCase):
@@ -83,6 +83,27 @@ class TestEntropyMnemonic(unittest.TestCase):
                     recovered["entropy_hex"],
                     original_entropy,
                 )
+
+    def test_mnemonic_analysis(self):
+        """
+        Verify basic BIP39 mnemonic analysis.
+        """
+
+        words = ["abandon"] * 11 + ["about"]
+
+        result = analyze_mnemonic(words)
+
+        self.assertEqual(result["word_count"], 12)
+
+        self.assertTrue(result["valid_word_count"])
+
+        self.assertTrue(result["valid_wordlist"])
+
+        self.assertEqual(result["invalid_words"], [])
+
+        self.assertTrue(result["checksum_supported"])
+
+        self.assertFalse(result["checksum_valid"])
 
 
 if __name__ == "__main__":
